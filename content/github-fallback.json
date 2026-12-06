@@ -6,6 +6,13 @@
       "language": "JavaScript",
       "stars": 0,
       "url": "https://github.com/callmejojoe/showcase"
+    },
+    {
+      "name": "my-tube",
+      "description": "A yt-dlp wrapper in electron, made with the goal of downloading playlists",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/callmejojoe/my-tube"
     }
   ],
   "_note": "Static fallback used when GitHub API is unavailable or rate-limited. Update manually."

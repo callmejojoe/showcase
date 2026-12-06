@@ -1,10 +1,8 @@
 /* ============================================================
    neumorphism-theme.css — Soft UI / Neumorphic design system
    Applied only when body.neumorphism-theme is active.
-   Follows NEUMORPHISM_DESIGN_STYLE.md strictly.
+   Follows NEUMORPHISM_DESIGN_STYLE.md with dark-theme typography.
    ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* --- Design tokens & base surface ------------------------- */
 
@@ -59,14 +57,14 @@ body.neumorphism-theme {
   --t-fast: 150ms;
   --t-base: 250ms;
 
-  /* Type */
-  --font: "Poppins", "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type (matches dark theme) */
+  --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   background: var(--bg);
   color: var(--text-primary);
   font-family: var(--font);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* Single flat surface: suppress video, gradient fallbacks, and scrim */
@@ -91,8 +89,8 @@ body.neumorphism-theme main.container {
 
 body.neumorphism-theme .t-display {
   font-family: var(--font);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -100,44 +98,42 @@ body.neumorphism-theme .t-display {
 body.neumorphism-theme .t-heading {
   font-family: var(--font);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
 body.neumorphism-theme .t-body {
   font-family: var(--font);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text-primary);
 }
 
 body.neumorphism-theme .t-small {
   font-family: var(--font);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 body.neumorphism-theme .t-micro {
-  font-family: var(--font);
-  font-size: 0.75rem;
-  /* 12px min */
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
 body.neumorphism-theme .t-accent {
-  font-family: var(--font);
-  font-style: normal;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   color: var(--accent);
 }
 
 /* Keep body-text emphasis high-contrast rather than accent-colored */
 body.neumorphism-theme .hero-bio .t-accent {
-  color: var(--text-primary);
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--accent);
 }
 
 body.neumorphism-theme main .t-body a:not(.btn),
@@ -930,6 +926,28 @@ body.neumorphism-theme .go-top:active {
   transform: scale(0.98);
 }
 
+/* --- Floating hint (Toast pill) --------------------------- */
+
+body.neumorphism-theme .floating-hint {
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--r-pill);
+  padding: var(--s-3) var(--s-5);
+  box-shadow: var(--raised-md);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: var(--font);
+  font-weight: 500;
+  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+
+body.neumorphism-theme .floating-hint::before {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 8px var(--accent-shadow);
+}
+
 /* --- Loader ----------------------------------------------- */
 
 body.neumorphism-theme .loader-screen {
@@ -937,15 +955,11 @@ body.neumorphism-theme .loader-screen {
 }
 
 body.neumorphism-theme .loader-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   margin: 0 var(--s-2);
-  background: var(--bg);
-  box-shadow: var(--raised-xs);
-}
-
-body.neumorphism-theme .loader-dot:nth-child(2) {
   background: var(--accent);
+  box-shadow: 2px 2px 6px var(--accent-shadow), -2px -2px 6px var(--shadow-light);
 }
 
 /* --- Responsive & Reduced Motion -------------------------- */

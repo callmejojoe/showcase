@@ -8,51 +8,51 @@
 import { emit } from './state.js';
 
 const darkPalette = {
-  '--ink':        '#e8e0d8',
-  '--ink-muted':  'rgba(232,224,216,0.55)',
-  '--paper':      '#141211',
-  '--paper-rgb':  '20,18,17',
-  '--accent':     '#c4453a',
-  '--accent-hover':'#d8564b',
-  '--line':       'rgba(232,224,216,0.12)',
-  '--scrim':      'rgba(20,18,17,0.72)',
-  '--blur':       '18px',
+  '--ink': '#e8e0d8',
+  '--ink-muted': 'rgba(232,224,216,0.55)',
+  '--paper': '#141211',
+  '--paper-rgb': '20,18,17',
+  '--accent': '#c4453a',
+  '--accent-hover': '#d8564b',
+  '--line': 'rgba(232,224,216,0.12)',
+  '--scrim': 'rgba(20,18,17,0.72)',
+  '--blur': '18px',
 };
 
 const lightPalette = {
-  '--ink':        '#1a1a1a',
-  '--ink-muted':  'rgba(26,26,26,0.6)',
-  '--paper':      '#f5f3f0',
-  '--paper-rgb':  '245,243,240',
-  '--accent':     '#c4453a',
-  '--accent-hover':'#d8564b',
-  '--line':       'rgba(26,26,26,0.15)',
-  '--scrim':      'rgba(245,243,240,0.75)',
-  '--blur':       '18px',
+  '--ink': '#1a1a1a',
+  '--ink-muted': 'rgba(26,26,26,0.6)',
+  '--paper': '#f5f3f0',
+  '--paper-rgb': '245,243,240',
+  '--accent': '#c4453a',
+  '--accent-hover': '#d8564b',
+  '--line': 'rgba(26,26,26,0.15)',
+  '--scrim': 'rgba(245,243,240,0.75)',
+  '--blur': '18px',
 };
 
 const gazettePalette = {
-  '--ink':        '#1a1208',
-  '--ink-muted':  '#6b5a3e',
-  '--paper':      '#ede0c4',
-  '--paper-rgb':  '237,224,196',
-  '--accent':     '#8b1a1a',
-  '--accent-hover':'#a0720c',
-  '--line':       '#c4a86b',
-  '--scrim':      'rgba(237,224,196,0.85)',
-  '--blur':       '12px',
+  '--ink': '#1a1208',
+  '--ink-muted': '#6b5a3e',
+  '--paper': '#ede0c4',
+  '--paper-rgb': '237,224,196',
+  '--accent': '#8b1a1a',
+  '--accent-hover': '#a0720c',
+  '--line': '#c4a86b',
+  '--scrim': 'rgba(237,224,196,0.85)',
+  '--blur': '12px',
 };
 
 const neumorphismPalette = {
-  '--ink':        '#332E2A',
-  '--ink-muted':  '#665F58',
-  '--paper':      '#EDE9E3',
-  '--paper-rgb':  '237,233,227',
-  '--accent':     '#E2786D',
-  '--accent-hover':'#D4685D',
-  '--line':       'rgba(72, 54, 34, 0.16)',
-  '--scrim':      'rgba(237, 233, 227, 0.96)',
-  '--blur':       '0px',
+  '--ink': '#332E2A',
+  '--ink-muted': '#665F58',
+  '--paper': '#EDE9E3',
+  '--paper-rgb': '237,233,227',
+  '--accent': '#E2786D',
+  '--accent-hover': '#D4685D',
+  '--line': 'rgba(72, 54, 34, 0.16)',
+  '--scrim': 'rgba(237, 233, 227, 0.96)',
+  '--blur': '0px',
 };
 
 function applyTheme(palette) {
@@ -63,7 +63,7 @@ function applyTheme(palette) {
 }
 
 export function initTheme() {
-  const saved = localStorage.getItem('theme') || 'dark';
+  const saved = localStorage.getItem('theme') || 'neumorphism';
   if (saved === 'light') {
     document.body.classList.add('light-theme');
     applyTheme(lightPalette);

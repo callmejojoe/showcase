@@ -944,6 +944,46 @@ body:not(.home-page) .video-bg {
   transform: translateY(-3px);
 }
 
+/* --- Floating hint ---------------------------------------- */
+
+.floating-hint {
+  position: fixed;
+  top: 5.5rem;
+  right: 2rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(var(--paper-rgb), 0.85);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.floating-hint::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.floating-hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 /* --- Theme switcher --------------------------------------- */
 
 .theme-toggle {
@@ -1042,6 +1082,11 @@ body.light-theme {
     right: 1rem;
     width: 44px;
     height: 44px;
+  }
+  .floating-hint {
+    top: 5rem;
+    right: 1rem;
+    max-width: calc(100vw - 2rem);
   }
   .showcase-section {
     padding: 1rem;
