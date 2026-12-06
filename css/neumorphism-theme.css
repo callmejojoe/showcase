@@ -375,13 +375,15 @@ body.neumorphism-theme .hero-banner {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   overflow: visible;
+  max-height: none;
 }
 
 body.neumorphism-theme .hero-banner img {
   border-radius: calc(var(--r-lg) - var(--s-4));
   /* concentric: 28 - 16 = 12px */
-  max-height: calc(50vh - var(--s-6));
   width: 100%;
+  height: auto;
+  max-height: calc(50vh - var(--s-6));
   object-fit: cover;
 }
 
@@ -967,6 +969,23 @@ body.neumorphism-theme .loader-dot {
 @media (max-width: 768px) {
   body.neumorphism-theme .hero {
     padding: calc(var(--s-8) + var(--s-4)) var(--s-5) var(--s-5);
+  }
+
+  body.neumorphism-theme .hero-banner {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    padding: var(--s-4);
+    border-radius: var(--r-lg);
+  }
+
+  body.neumorphism-theme .hero-banner img {
+    width: 100%;
+    height: min(65vw, 300px);
+    max-height: min(65vw, 300px);
+    border-radius: var(--r-sm);
+    object-fit: cover;
   }
 
   body.neumorphism-theme .showcase-section {
