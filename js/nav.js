@@ -13,6 +13,8 @@ const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fil
 
 const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
+const softIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>`;
+
 export function initNav() {
   const trigger = document.querySelector('.nav-dropdown-trigger');
   const menu = document.querySelector('.nav-dropdown-menu');
@@ -60,6 +62,13 @@ export function initNav() {
 function updateThemeIcon(el) {
   const icon = el.querySelector('.theme-toggle-icon');
   if (!icon) return;
-  const isDark = getTheme() === 'dark';
-  icon.innerHTML = isDark ? sunIcon : moonIcon;
+  const theme = getTheme();
+  if (theme === 'dark') {
+    icon.innerHTML = sunIcon;
+  } else if (theme === 'neumorphism') {
+    icon.innerHTML = softIcon;
+  } else {
+    icon.innerHTML = moonIcon;
+  }
+  el.setAttribute('title', `Theme: ${theme} (click to switch)`);
 }

@@ -1,0 +1,985 @@
+/* ============================================================
+   neumorphism-theme.css — Soft UI / Neumorphic design system
+   Applied only when body.neumorphism-theme is active.
+   Follows NEUMORPHISM_DESIGN_STYLE.md strictly.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- Design tokens & base surface ------------------------- */
+
+body.neumorphism-theme {
+  /* Surface */
+  --bg: #EDE9E3;
+  --shadow-light: rgba(255, 253, 250, 1);
+  --shadow-dark: rgba(72, 54, 34, 0.16);
+
+  /* Text */
+  --text-primary: #332E2A;
+  --text-secondary: #665F58;
+  --text-tertiary: #8A827A;
+
+  /* Accent (one only) */
+  --accent: #E2786D;
+  --accent-shadow: rgba(226, 120, 109, 0.45);
+  --on-accent: #FFFFFF;
+
+  /* Radius */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Spacing (8px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* RAISED elevation (outer shadows). Dark bottom-right, light top-left. */
+  --raised-xs: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  --raised-sm: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  --raised-md: 10px 10px 24px var(--shadow-dark), -10px -10px 24px var(--shadow-light);
+  --raised-lg: 16px 16px 36px var(--shadow-dark), -16px -16px 36px var(--shadow-light);
+  --raised-xl: 24px 24px 48px var(--shadow-dark), -24px -24px 48px var(--shadow-light);
+
+  /* INSET elevation (pressed in). Dark top-left inside, light bottom-right inside. */
+  --inset-xs: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
+  --inset-sm: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  --inset-md: inset 8px 8px 16px var(--shadow-dark), inset -8px -8px 16px var(--shadow-light);
+  --inset-lg: inset 12px 12px 24px var(--shadow-dark), inset -12px -12px 24px var(--shadow-light);
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 250ms;
+
+  /* Type */
+  --font: "Poppins", "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Single flat surface: suppress video, gradient fallbacks, and scrim */
+body.neumorphism-theme .video-bg,
+body.neumorphism-theme .video-bg.fallback,
+body.neumorphism-theme:not(.home-page) .video-bg {
+  background: var(--bg);
+  display: none;
+}
+
+body.neumorphism-theme .container {
+  padding-left: var(--s-5);
+  padding-right: var(--s-5);
+}
+
+body.neumorphism-theme main.container {
+  padding-left: var(--s-5) !important;
+  padding-right: var(--s-5) !important;
+}
+
+/* --- Typography ------------------------------------------- */
+
+body.neumorphism-theme .t-display {
+  font-family: var(--font);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .t-heading {
+  font-family: var(--font);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .t-body {
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .t-small {
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+body.neumorphism-theme .t-micro {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  /* 12px min */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+body.neumorphism-theme .t-accent {
+  font-family: var(--font);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Keep body-text emphasis high-contrast rather than accent-colored */
+body.neumorphism-theme .hero-bio .t-accent {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+body.neumorphism-theme main .t-body a:not(.btn),
+body.neumorphism-theme .blog-post a {
+  color: var(--text-primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme main .t-body a:not(.btn):hover,
+body.neumorphism-theme .blog-post a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* --- Focus accessibility ---------------------------------- */
+
+body.neumorphism-theme a:focus-visible,
+body.neumorphism-theme button:focus-visible,
+body.neumorphism-theme .category-header:focus-visible {
+  outline: none;
+  box-shadow: var(--raised-sm), 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* --- Navigation ------------------------------------------- */
+
+body.neumorphism-theme .site-nav,
+body.neumorphism-theme .site-nav.scrolled {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+}
+
+body.neumorphism-theme .site-nav .nav-inner {
+  padding: var(--s-3) var(--s-5);
+  gap: var(--s-4);
+}
+
+body.neumorphism-theme .nav-logo {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: var(--s-1);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .nav-logo:hover {
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .nav-logo:active {
+  box-shadow: var(--inset-sm);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .nav-logo img {
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+
+body.neumorphism-theme .nav-pills {
+  padding: 0;
+  gap: var(--s-4);
+}
+
+body.neumorphism-theme .nav-pills a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  background: var(--bg);
+  color: var(--text-secondary);
+  border-radius: var(--r-pill);
+  box-shadow: var(--raised-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .nav-pills a::after {
+  display: none;
+}
+
+body.neumorphism-theme .nav-pills a:hover {
+  color: var(--text-primary);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .nav-pills a.active,
+body.neumorphism-theme .nav-pills a:active {
+  box-shadow: var(--inset-sm);
+  color: var(--accent);
+  transform: scale(0.98);
+}
+
+/* Theme toggle icon button (circle, raised) */
+body.neumorphism-theme .theme-toggle-desktop {
+  width: 44px;
+  height: 44px;
+  margin-left: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-secondary);
+  box-shadow: var(--raised-sm);
+  transition: box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .theme-toggle-desktop:hover {
+  color: var(--text-primary);
+  background: var(--bg);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .theme-toggle-desktop:active {
+  box-shadow: var(--inset-sm);
+  color: var(--accent);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .theme-toggle-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+/* Mobile / scrolled dropdown trigger (circle, raised) */
+body.neumorphism-theme .nav-dropdown-trigger {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-secondary);
+  box-shadow: var(--raised-sm);
+  text-align: center;
+  line-height: 44px;
+  transition: box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .nav-dropdown-trigger svg {
+  vertical-align: middle;
+}
+
+body.neumorphism-theme .nav-dropdown-trigger:hover {
+  color: var(--text-primary);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .nav-dropdown-trigger:active {
+  box-shadow: var(--inset-sm);
+  color: var(--accent);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .nav-dropdown-menu {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-lg);
+  box-shadow: var(--raised-xl);
+  padding: var(--s-4);
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+body.neumorphism-theme .nav-dropdown-menu a,
+body.neumorphism-theme .nav-dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--text-primary);
+  box-shadow: var(--raised-xs);
+  font-weight: 500;
+  transition: box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .nav-dropdown-menu a:hover,
+body.neumorphism-theme .nav-dropdown-menu button:hover {
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+}
+
+body.neumorphism-theme .nav-dropdown-menu a:active,
+body.neumorphism-theme .nav-dropdown-menu button:active {
+  box-shadow: var(--inset-xs);
+  color: var(--accent);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .nav-dropdown-menu hr.rule {
+  width: 100%;
+  margin: var(--s-1) 0 !important;
+}
+
+/* --- Hero section ----------------------------------------- */
+
+body.neumorphism-theme .hero {
+  overflow: visible;
+  padding: calc(var(--s-8) + var(--s-5)) var(--s-5) var(--s-6);
+  gap: var(--s-6);
+}
+
+body.neumorphism-theme .hero-index {
+  display: inline-block;
+  width: fit-content;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--inset-xs);
+  color: var(--text-secondary);
+  margin-bottom: var(--s-4);
+}
+
+body.neumorphism-theme .hero-banner {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  box-shadow: var(--raised-lg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+body.neumorphism-theme .hero-banner img {
+  border-radius: calc(var(--r-lg) - var(--s-4));
+  /* concentric: 28 - 16 = 12px */
+  max-height: calc(50vh - var(--s-6));
+  width: 100%;
+  object-fit: cover;
+}
+
+body.neumorphism-theme .hero-cta {
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+/* --- Buttons ---------------------------------------------- */
+
+body.neumorphism-theme .btn,
+body.neumorphism-theme .hero-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--s-6);
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--r-pill);
+  box-shadow: var(--raised-sm);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease), color var(--t-base) var(--ease);
+}
+
+body.neumorphism-theme .btn:hover,
+body.neumorphism-theme .hero-cta .btn:hover {
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .btn:active,
+body.neumorphism-theme .hero-cta .btn:active {
+  box-shadow: var(--inset-sm);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .btn-primary,
+body.neumorphism-theme .hero-cta .btn-primary {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border: none !important;
+  border-radius: var(--r-pill) !important;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 10px 20px var(--accent-shadow), -4px -4px 10px var(--shadow-light);
+}
+
+body.neumorphism-theme .btn-primary:hover,
+body.neumorphism-theme .hero-cta .btn-primary:hover {
+  background: var(--accent) !important;
+  box-shadow: 0 14px 26px var(--accent-shadow), -4px -4px 12px var(--shadow-light);
+}
+
+body.neumorphism-theme .btn-primary:active,
+body.neumorphism-theme .hero-cta .btn-primary:active {
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.25);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .btn:disabled,
+body.neumorphism-theme .btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* --- Grooves / dividers (Section 6.12) -------------------- */
+
+body.neumorphism-theme hr.rule,
+body.neumorphism-theme .rule {
+  height: 4px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--inset-xs);
+  margin: var(--s-6) auto;
+  width: calc(100% - var(--s-6) * 2);
+  max-width: 1200px;
+}
+
+/* --- Showcase sections ------------------------------------ */
+
+body.neumorphism-theme .showcase-section {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  margin: var(--s-5) auto;
+  width: calc(100% - var(--s-5) * 2);
+  max-width: 1200px;
+  box-shadow: var(--raised-xl);
+}
+
+body.neumorphism-theme .showcase-section>h2.t-heading {
+  margin-bottom: var(--s-5);
+}
+
+body.neumorphism-theme .category {
+  margin-bottom: var(--s-5);
+}
+
+body.neumorphism-theme .category:last-child {
+  margin-bottom: 0;
+}
+
+body.neumorphism-theme .category-header {
+  min-height: 56px;
+  padding: var(--s-3) var(--s-5);
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  transition: box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .category-header:hover {
+  color: var(--text-primary);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .category-header:active {
+  box-shadow: var(--inset-sm);
+  transform: scale(0.99);
+}
+
+body.neumorphism-theme .category-header.open {
+  box-shadow: var(--inset-sm);
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .category-header.open .toggle-icon {
+  color: var(--accent);
+}
+
+body.neumorphism-theme .category-body.open {
+  overflow: visible;
+  max-height: 6000px;
+}
+
+body.neumorphism-theme .category-body .grid-3 {
+  padding: var(--s-5) var(--s-3) !important;
+  gap: var(--s-5);
+}
+
+/* --- Work cards ------------------------------------------- */
+
+body.neumorphism-theme .work-card {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  box-shadow: var(--raised-md);
+  overflow: visible;
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .work-card:hover {
+  box-shadow: var(--raised-lg);
+}
+
+body.neumorphism-theme .work-card:active {
+  box-shadow: var(--inset-md);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .work-card .video-embed,
+body.neumorphism-theme .work-card .thumb {
+  border-radius: calc(var(--r-lg) - var(--s-4));
+  /* concentric: 28 - 16 = 12px */
+  overflow: hidden;
+}
+
+body.neumorphism-theme .work-card .card-info {
+  padding: var(--s-3) var(--s-2) var(--s-2) !important;
+}
+
+body.neumorphism-theme .work-card .card-info .t-body {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .work-card .card-info .t-small {
+  color: var(--text-secondary) !important;
+}
+
+body.neumorphism-theme .work-card .repo-meta {
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+body.neumorphism-theme .work-card .repo-meta span {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--inset-xs);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- Contact form & CTA ----------------------------------- */
+
+body.neumorphism-theme .contact-form .field {
+  margin-bottom: var(--s-5);
+}
+
+body.neumorphism-theme .contact-form label {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin-bottom: var(--s-2);
+}
+
+body.neumorphism-theme .contact-form input {
+  height: 52px;
+  padding: 0 var(--s-5);
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  border-radius: var(--r-pill);
+  box-shadow: var(--inset-sm);
+  font: 500 0.9375rem/1 var(--font);
+  transition: box-shadow var(--t-base) var(--ease);
+}
+
+body.neumorphism-theme .contact-form textarea {
+  min-height: 140px;
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  border-radius: var(--r-md);
+  box-shadow: var(--inset-sm);
+  font: 500 0.9375rem/1.5 var(--font);
+  transition: box-shadow var(--t-base) var(--ease);
+}
+
+body.neumorphism-theme .contact-form input::placeholder,
+body.neumorphism-theme .contact-form textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+body.neumorphism-theme .contact-form input:focus,
+body.neumorphism-theme .contact-form textarea:focus,
+body.neumorphism-theme .contact-form input:focus-visible,
+body.neumorphism-theme .contact-form textarea:focus-visible {
+  box-shadow: var(--inset-sm), 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+body.neumorphism-theme .contact-form .btn-submit {
+  min-height: 52px;
+  padding: 0 var(--s-6);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: var(--r-pill);
+  font: 600 1rem/1 var(--font);
+  box-shadow: 0 10px 20px var(--accent-shadow), -4px -4px 10px var(--shadow-light);
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .contact-form .btn-submit:hover:not(:disabled) {
+  background: var(--accent);
+  box-shadow: 0 14px 26px var(--accent-shadow), -4px -4px 12px var(--shadow-light);
+}
+
+body.neumorphism-theme .contact-form .btn-submit:active:not(:disabled) {
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.25);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .contact-cta-buttons {
+  gap: var(--s-4) !important;
+}
+
+body.neumorphism-theme .contact-cta-buttons a.btn {
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--r-pill);
+  box-shadow: var(--raised-sm);
+  font-weight: 600;
+}
+
+body.neumorphism-theme .contact-cta-buttons a.btn:hover {
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .contact-cta-buttons a.btn:active {
+  box-shadow: var(--inset-sm);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .contact-cta-buttons a.btn svg {
+  color: var(--text-secondary);
+}
+
+/* --- Blog ------------------------------------------------- */
+
+body.neumorphism-theme .blog-list {
+  max-width: 100%;
+  gap: var(--s-5);
+}
+
+body.neumorphism-theme .blog-entry {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-lg);
+  padding: var(--s-5) var(--s-6);
+  box-shadow: var(--raised-md);
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .blog-entry:hover {
+  box-shadow: var(--raised-lg);
+}
+
+body.neumorphism-theme .blog-entry:active {
+  box-shadow: var(--inset-md);
+  transform: scale(0.99);
+}
+
+body.neumorphism-theme .blog-entry .t-micro {
+  display: inline-block;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  box-shadow: var(--inset-xs);
+  margin-right: var(--s-2);
+}
+
+body.neumorphism-theme .blog-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--text-primary);
+  box-shadow: var(--raised-sm);
+  font-weight: 600;
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .blog-nav a:hover {
+  color: var(--text-primary);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .blog-nav a:active {
+  box-shadow: var(--inset-sm);
+  transform: scale(0.98);
+}
+
+body.neumorphism-theme .blog-post {
+  max-width: 900px;
+  background: var(--bg);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  box-shadow: var(--raised-lg);
+}
+
+body.neumorphism-theme .blog-post h1,
+body.neumorphism-theme .blog-post h2,
+body.neumorphism-theme .blog-post h3 {
+  border: none;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+body.neumorphism-theme .blog-post code {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--r-sm);
+  box-shadow: var(--inset-xs);
+  padding: 2px var(--s-2);
+}
+
+body.neumorphism-theme .blog-post pre code {
+  border-radius: var(--r-md);
+  box-shadow: var(--inset-md);
+  padding: var(--s-4);
+}
+
+body.neumorphism-theme .blog-post blockquote {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
+  box-shadow: var(--inset-sm);
+  color: var(--text-secondary);
+}
+
+body.neumorphism-theme .blog-post hr {
+  height: 4px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--inset-xs);
+  margin: var(--s-6) 0;
+}
+
+body.neumorphism-theme .blog-post img {
+  border: none;
+  border-radius: var(--r-md);
+  box-shadow: var(--raised-md);
+}
+
+body.neumorphism-theme .blog-post table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--raised-md);
+  padding: var(--s-3);
+}
+
+body.neumorphism-theme .blog-post th,
+body.neumorphism-theme .blog-post td {
+  border: none;
+  padding: var(--s-3) var(--s-4);
+}
+
+body.neumorphism-theme .blog-post tr:nth-child(even) {
+  background: transparent;
+}
+
+body.neumorphism-theme .blog-post .tag {
+  background: var(--bg);
+  color: var(--text-secondary);
+  box-shadow: var(--raised-xs);
+  border-radius: var(--r-pill);
+  padding: var(--s-1) var(--s-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.neumorphism-theme .blog-post .callout {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
+  box-shadow: var(--inset-md);
+}
+
+body.neumorphism-theme .blog-post .callout-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-primary);
+}
+
+body.neumorphism-theme .blog-post .callout-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-shadow);
+}
+
+/* --- Footer ----------------------------------------------- */
+
+body.neumorphism-theme .site-footer {
+  border: none;
+  background: var(--bg);
+  color: var(--text-secondary);
+  padding: var(--s-5);
+  margin-top: var(--s-7);
+  overflow: visible;
+}
+
+body.neumorphism-theme .footer-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  box-shadow: var(--raised-lg);
+}
+
+body.neumorphism-theme .footer-copy {
+  color: var(--text-secondary);
+}
+
+body.neumorphism-theme .footer-links {
+  gap: var(--s-4);
+}
+
+body.neumorphism-theme .footer-links a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding: var(--s-2) var(--s-3);
+  transition: text-decoration-thickness var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .footer-links a:hover {
+  color: var(--text-primary);
+  text-decoration-thickness: 2px;
+}
+
+/* --- Go to top button (Section 6.6 icon button) ----------- */
+
+body.neumorphism-theme .go-top {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-secondary);
+  border: none;
+  box-shadow: var(--raised-sm);
+  transition: opacity var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+body.neumorphism-theme .go-top:hover {
+  color: var(--text-primary);
+  box-shadow: var(--raised-md);
+  transform: translateY(-2px);
+}
+
+body.neumorphism-theme .go-top:active {
+  box-shadow: var(--inset-sm);
+  color: var(--accent);
+  transform: scale(0.98);
+}
+
+/* --- Loader ----------------------------------------------- */
+
+body.neumorphism-theme .loader-screen {
+  background: var(--bg);
+}
+
+body.neumorphism-theme .loader-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 var(--s-2);
+  background: var(--bg);
+  box-shadow: var(--raised-xs);
+}
+
+body.neumorphism-theme .loader-dot:nth-child(2) {
+  background: var(--accent);
+}
+
+/* --- Responsive & Reduced Motion -------------------------- */
+
+@media (max-width: 768px) {
+  body.neumorphism-theme .hero {
+    padding: calc(var(--s-8) + var(--s-4)) var(--s-5) var(--s-5);
+  }
+
+  body.neumorphism-theme .showcase-section {
+    width: calc(100% - var(--s-5) * 2);
+    padding: var(--s-5);
+    border-radius: var(--r-lg);
+  }
+
+  body.neumorphism-theme .category-body .grid-3 {
+    padding: var(--s-4) var(--s-2) !important;
+  }
+
+  body.neumorphism-theme .blog-post {
+    padding: var(--s-5);
+    border-radius: var(--r-lg);
+  }
+
+  body.neumorphism-theme .footer-inner {
+    padding: var(--s-5);
+    border-radius: var(--r-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  body.neumorphism-theme,
+  body.neumorphism-theme * {
+    transition: none !important;
+  }
+}

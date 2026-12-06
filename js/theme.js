@@ -43,6 +43,18 @@ const gazettePalette = {
   '--blur':       '12px',
 };
 
+const neumorphismPalette = {
+  '--ink':        '#332E2A',
+  '--ink-muted':  '#665F58',
+  '--paper':      '#EDE9E3',
+  '--paper-rgb':  '237,233,227',
+  '--accent':     '#E2786D',
+  '--accent-hover':'#D4685D',
+  '--line':       'rgba(72, 54, 34, 0.16)',
+  '--scrim':      'rgba(237, 233, 227, 0.96)',
+  '--blur':       '0px',
+};
+
 function applyTheme(palette) {
   const root = document.documentElement.style;
   for (const [prop, value] of Object.entries(palette)) {
@@ -58,6 +70,9 @@ export function initTheme() {
   } else if (saved === 'gazette') {
     document.body.classList.add('gazette-theme');
     applyTheme(gazettePalette);
+  } else if (saved === 'neumorphism') {
+    document.body.classList.add('neumorphism-theme');
+    applyTheme(neumorphismPalette);
   } else {
     applyTheme(darkPalette);
   }
@@ -67,8 +82,8 @@ export function initTheme() {
 export function toggleTheme() {
   const current = getTheme();
 
-  // Cycle: dark → light → gazette → dark
-  document.body.classList.remove('light-theme', 'gazette-theme');
+  // Cycle: dark → light → gazette → neumorphism → dark
+  document.body.classList.remove('light-theme', 'gazette-theme', 'neumorphism-theme');
 
   let newTheme, newPalette;
   if (current === 'dark') {
@@ -79,6 +94,10 @@ export function toggleTheme() {
     newTheme = 'gazette';
     newPalette = gazettePalette;
     document.body.classList.add('gazette-theme');
+  } else if (current === 'gazette') {
+    newTheme = 'neumorphism';
+    newPalette = neumorphismPalette;
+    document.body.classList.add('neumorphism-theme');
   } else {
     newTheme = 'dark';
     newPalette = darkPalette;
@@ -92,5 +111,6 @@ export function toggleTheme() {
 export function getTheme() {
   if (document.body.classList.contains('light-theme')) return 'light';
   if (document.body.classList.contains('gazette-theme')) return 'gazette';
+  if (document.body.classList.contains('neumorphism-theme')) return 'neumorphism';
   return 'dark';
 }
