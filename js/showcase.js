@@ -117,7 +117,7 @@ export async function initShowcase() {
       count: items.length,
       items,
       renderItem: renderVideoCard,
-      isOpen: isFirstCategory, // Open the first category by default
+      // isOpen: isFirstCategory, // Open the first category by default
     });
     isFirstCategory = false;
   }
@@ -130,6 +130,7 @@ export async function initShowcase() {
       count: repos.length,
       items: repos,
       renderItem: renderRepoCard,
+      isOpen: true,
     });
   }
 }

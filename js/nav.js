@@ -72,6 +72,7 @@ export function initNav({ active = '', basePath = '' } = {}) {
 function renderNav(nav, { active, basePath }) {
   const homeHref = basePath ? `${basePath}index.html` : '/';
   const links = [
+    { id: 'store', label: 'Store', href: "https://cx86store.netlify.app/" },
     { id: 'work', label: 'Work', href: basePath ? `${basePath}index.html#work` : '#work' },
     { id: 'blog', label: 'Blog', href: `${basePath}pages/blog.html` },
     { id: 'contact', label: 'Contact', href: `${basePath}pages/contact.html` },

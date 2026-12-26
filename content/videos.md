@@ -4,7 +4,7 @@
 # Parsed by video-parser.js via md-utils.js
 ---
 
-## Edits
+## Video Edits
 
 - title: Trial edit for Yosh
   youtube_id: 7BNv0IrtWyE
