@@ -34,36 +34,7 @@
     <div class="scrim"></div>
   </div>
 
-  <nav class="site-nav">
-    <div class="container nav-inner">
-      <a href="../index.html" class="nav-logo t-heading">
-        <img src="../assets/icons/myOCfullbody(cropped-bummer).png" alt="Logo/go to home" width="50" height="50">
-      </a>
-      <div class="nav-pills t-small">
-        <a href="../index.html#work">Work</a>
-        <a href="./blog.html">Blog</a>
-        <a href="./contact.html">Contact</a>
-        <button class="theme-toggle theme-toggle-desktop" aria-label="Toggle theme">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-      <button class="nav-dropdown-trigger t-small" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-          height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg></button>
-      <div class="nav-dropdown-menu">
-        <a href="../index.html#work">Work</a>
-        <a href="./blog.html">Blog</a>
-        <a href="./contact.html">Contact</a>
-        <hr class="rule" style="margin:0.5rem 0;">
-        <button class="theme-toggle">
-          <span class="theme-toggle-icon"></span>
-          <span class="t-small">Theme</span>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <nav class="site-nav"></nav>
 
   <main class="container" style="padding:4rem 0;max-width:800px; margin-top: 3rem;">
     <h1 class="t-display">Terms of <span class="t-accent">Service</span></h1>
@@ -112,7 +83,7 @@
     import { initGoTop } from '../js/scroll-utils.js';
     initLoader();
     initTheme();
-    initNav();
+    initNav({ basePath: '../' });
     initGoTop();
   </script>
 </body>

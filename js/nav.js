@@ -1,9 +1,9 @@
-/* nav.js — navigation utilities (mobile menu, theme toggle)
+/* nav.js — shared navigation renderer and utilities (mobile menu, theme toggle)
  *
  * Handles:
- *   - Hamburger menu toggle for mobile
+ *   - Rendering .site-nav markup with per-page options (active link, basePath)
+ *   - Dropdown menu toggle for mobile
  *   - Theme switcher integration
- *   - Active link highlighting
  *   - Nav transparency on scroll
  */
 
@@ -15,26 +15,38 @@ const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fi
 
 const softIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>`;
 
-export function initNav() {
-  const trigger = document.querySelector('.nav-dropdown-trigger');
-  const menu = document.querySelector('.nav-dropdown-menu');
-  const themeToggles = document.querySelectorAll('.theme-toggle');
+const chevronIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+/**
+ * Render the shared navigation bar into `.site-nav` and wire interactions.
+ * @param {Object} [options]
+ * @param {string} [options.active=''] - Active nav item id ('work', 'blog', 'contact').
+ * @param {string} [options.basePath=''] - Prefix to reach site root ('' or '../').
+ */
+export function initNav({ active = '', basePath = '' } = {}) {
   const nav = document.querySelector('.site-nav');
+  if (!nav) return;
 
-  if (!trigger || !menu) return;
+  renderNav(nav, { active, basePath });
 
-  /* Toggle menu on click */
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    menu.classList.toggle('visible');
-  });
+  const trigger = nav.querySelector('.nav-dropdown-trigger');
+  const menu = nav.querySelector('.nav-dropdown-menu');
+  const themeToggles = nav.querySelectorAll('.theme-toggle');
 
-  /* Close menu when clicking outside */
-  document.addEventListener('click', (e) => {
-    if (!menu.contains(e.target) && e.target !== trigger) {
-      menu.classList.remove('visible');
-    }
-  });
+  if (trigger && menu) {
+    /* Toggle menu on click */
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.toggle('visible');
+    });
+
+    /* Close menu when clicking outside */
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && e.target !== trigger) {
+        menu.classList.remove('visible');
+      }
+    });
+  }
 
   /* Theme toggle */
   themeToggles.forEach(toggle => {
@@ -46,17 +58,54 @@ export function initNav() {
   });
 
   /* Nav transparency on scroll */
-  if (nav) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        nav.classList.toggle('scrolled', window.scrollY > 50);
-        ticking = false;
-      });
-    }, { passive: true });
-  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+function renderNav(nav, { active, basePath }) {
+  const homeHref = basePath ? `${basePath}index.html` : '/';
+  const links = [
+    { id: 'work', label: 'Work', href: basePath ? `${basePath}index.html#work` : '#work' },
+    { id: 'blog', label: 'Blog', href: `${basePath}pages/blog.html` },
+    { id: 'contact', label: 'Contact', href: `${basePath}pages/contact.html` },
+  ];
+
+  const renderLinks = (markActive) => links
+    .map(({ id, label, href }) => {
+      const cls = markActive && active === id ? ' class="active"' : '';
+      return `<a href="${href}"${cls}>${label}</a>`;
+    })
+    .join('\n        ');
+
+  nav.innerHTML = `
+    <div class="container nav-inner">
+      <a href="${homeHref}" class="nav-logo t-heading">
+        <img src="${basePath}assets/icons/myOCfullbody(cropped-bummer).png" alt="Logo/go to home" width="50" height="50">
+      </a>
+      <div class="nav-pills t-small">
+        ${renderLinks(true)}
+        <button class="theme-toggle theme-toggle-desktop" aria-label="Toggle theme">
+          <span class="theme-toggle-icon"></span>
+        </button>
+      </div>
+      <button class="nav-dropdown-trigger t-small" aria-label="Menu">${chevronIcon}</button>
+      <div class="nav-dropdown-menu">
+        ${renderLinks(false)}
+        <hr class="rule" style="margin:0.5rem 0;">
+        <button class="theme-toggle">
+          <span class="theme-toggle-icon"></span>
+          <span class="t-small">Theme</span>
+        </button>
+      </div>
+    </div>
+  `;
 }
 
 function updateThemeIcon(el) {

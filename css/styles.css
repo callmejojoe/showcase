@@ -4,7 +4,9 @@
 
 /* --- Reset & base ----------------------------------------- */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -29,10 +31,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img, video { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-ul, ol { list-style: none; }
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
 
 /* --- Typography scale ------------------------------------- */
 
@@ -90,10 +111,8 @@ ul, ol { list-style: none; }
 /* --- Utility: torn / skewed image edge -------------------- */
 
 .clip-torn {
-  clip-path: polygon(
-    0% 2%, 8% 0%, 20% 3%, 35% 0%, 50% 2%, 65% 0%, 80% 3%, 92% 0%, 100% 2%,
-    100% 98%, 92% 100%, 80% 97%, 65% 100%, 50% 98%, 35% 100%, 20% 97%, 8% 100%, 0% 98%
-  );
+  clip-path: polygon(0% 2%, 8% 0%, 20% 3%, 35% 0%, 50% 2%, 65% 0%, 80% 3%, 92% 0%, 100% 2%,
+      100% 98%, 92% 100%, 80% 97%, 65% 100%, 50% 98%, 35% 100%, 20% 97%, 8% 100%, 0% 98%);
 }
 
 /* --- Layout grid ------------------------------------------ */
@@ -116,6 +135,7 @@ ul, ol { list-style: none; }
     padding: 0 1.5rem;
     flex: 1;
   }
+
   .container-full {
     padding: 0 1.5rem;
   }
@@ -151,14 +171,14 @@ ul, ol { list-style: none; }
 
 /* fallback gradient when video is suppressed */
 .video-bg.fallback {
-  background: radial-gradient(
-    ellipse at 30% 40%,
-    rgb(94, 36, 32) 0%,
-    var(--paper) 70%
-  );
+  background: radial-gradient(ellipse at 30% 40%,
+      rgb(94, 36, 32) 0%,
+      var(--paper) 70%);
 }
 
-.video-bg.fallback video { display: none; }
+.video-bg.fallback video {
+  display: none;
+}
 
 /* hide video on non-home pages */
 body:not(.home-page) .video-bg video {
@@ -166,11 +186,9 @@ body:not(.home-page) .video-bg video {
 }
 
 body:not(.home-page) .video-bg {
-  background: radial-gradient(
-    ellipse at 30% 40%,
-    rgb(79, 34, 31) 0%,
-    var(--paper) 70%
-  );
+  background: radial-gradient(ellipse at 30% 40%,
+      rgb(79, 34, 31) 0%,
+      var(--paper) 70%);
 }
 
 /* --- Sticky nav bar --------------------------------------- */
@@ -206,6 +224,7 @@ body:not(.home-page) .video-bg {
   gap: 1.8rem;
   align-items: center;
 }
+
 .nav-logo {
   /* padding: 0 1rem; */
   margin: 0 1rem;
@@ -214,8 +233,10 @@ body:not(.home-page) .video-bg {
 .nav-logo img {
   border: 1px solid var(--accent);
   border-radius: 12%;
-  max-width: 100%;    /* Makes the image responsive to screen size */
-  height: auto;       /* Maintains original aspect ratio */
+  max-width: 100%;
+  /* Makes the image responsive to screen size */
+  height: auto;
+  /* Maintains original aspect ratio */
   object-fit: cover;
 }
 
@@ -435,8 +456,15 @@ body:not(.home-page) .video-bg {
 }
 
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 /* --- Showcase sections ------------------------------------ */
@@ -481,7 +509,8 @@ body:not(.home-page) .video-bg {
 }
 
 .category-body.open {
-  max-height: 3000px; /* large enough for content */
+  max-height: 3000px;
+  /* large enough for content */
   opacity: 1;
 }
 
@@ -526,7 +555,7 @@ body:not(.home-page) .video-bg {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.3);
+  background: rgba(0, 0, 0, 0.3);
   opacity: 0;
   transition: opacity 0.25s;
   pointer-events: none;
@@ -545,7 +574,8 @@ body:not(.home-page) .video-bg {
 .work-card .video-embed {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  padding-bottom: 56.25%;
+  /* 16:9 aspect ratio */
   overflow: hidden;
 }
 
@@ -604,7 +634,10 @@ body:not(.home-page) .video-bg {
 }
 
 /* honeypot — hidden from real users */
-.contact-form .hp { position: absolute; left: -9999px; }
+.contact-form .hp {
+  position: absolute;
+  left: -9999px;
+}
 
 .contact-form .btn-submit {
   padding: 0.7rem 2rem;
@@ -614,8 +647,14 @@ body:not(.home-page) .video-bg {
   transition: background 0.2s, opacity 0.2s;
 }
 
-.contact-form .btn-submit:hover { background: var(--accent-hover); }
-.contact-form .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.contact-form .btn-submit:hover {
+  background: var(--accent-hover);
+}
+
+.contact-form .btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .contact-form .form-msg {
   margin-top: 0.8rem;
@@ -649,12 +688,26 @@ body:not(.home-page) .video-bg {
   animation: pulse 1.2s ease-in-out infinite;
 }
 
-.loader-dot:nth-child(2) { animation-delay: 0.15s; }
-.loader-dot:nth-child(3) { animation-delay: 0.3s; }
+.loader-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loader-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
 
 @keyframes pulse {
-  0%, 100% { opacity: 0.2; transform: scale(0.8); }
-  50%      { opacity: 1;   transform: scale(1); }
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* --- Blog ------------------------------------------------- */
@@ -672,19 +725,25 @@ body:not(.home-page) .video-bg {
   border-bottom: 1px solid var(--line);
 }
 
-.blog-entry:last-child { border-bottom: none; }
+.blog-entry:last-child {
+  border-bottom: none;
+}
 
 .blog-post {
   max-width: 80vw;
   margin: 0 auto;
 }
 
-.blog-post h1, .blog-post h2, .blog-post h3 {
+.blog-post h1,
+.blog-post h2,
+.blog-post h3 {
   margin: 1.8em 0 0.6em;
   font-weight: 600;
 }
 
-.blog-post p { margin-bottom: 1em; }
+.blog-post p {
+  margin-bottom: 1em;
+}
 
 .blog-post code {
   font-family: 'JetBrains Mono', monospace;
@@ -710,7 +769,8 @@ body:not(.home-page) .video-bg {
   font-style: italic;
 }
 
-.blog-post ul, .blog-post ol {
+.blog-post ul,
+.blog-post ol {
   margin: 1rem 0;
   padding-left: 2rem;
 }
@@ -936,7 +996,7 @@ body:not(.home-page) .video-bg {
   pointer-events: none;
   transition: opacity 0.3s, transform 0.2s;
   z-index: 500;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .go-top.visible {
@@ -1028,12 +1088,12 @@ body:not(.home-page) .video-bg {
 /* Light theme overrides */
 body.light-theme {
   --ink: #1a1a1a;
-  --ink-muted: rgba(26,26,26,0.6);
+  --ink-muted: rgba(26, 26, 26, 0.6);
   --paper: #f5f3f0;
-  --paper-rgb: 245,243,240;
+  --paper-rgb: 245, 243, 240;
   --accent: #c4453a;
   --accent-hover: #d8564b;
-  --line: rgba(26,26,26,0.15);
+  --line: rgba(26, 26, 26, 0.15);
   --scrim: rgba(241, 235, 227, 0.75);
 }
 
@@ -1058,11 +1118,31 @@ body.light-theme {
 /* --- Responsive ------------------------------------------- */
 
 @media (max-width: 768px) {
-  .nav-pills { display: none; }
-  .nav-inner {margin: 0px; padding: 2px;}
-  .nav-dropdown-trigger { display: block; background-color: #1a1a1a00; border-radius: 10%; padding: 0.5% 1%; opacity: 1;}
-  .theme-toggle-desktop { display: none; }
-  .grid-3 { grid-template-columns: 1fr; }
+  .nav-pills {
+    display: none;
+  }
+
+  .nav-inner {
+    margin: 0px;
+    padding: 2px;
+  }
+
+  .nav-dropdown-trigger {
+    display: block;
+    background-color: #1a1a1a00;
+    border-radius: 10%;
+    padding: 0.5% 1%;
+    opacity: 1;
+  }
+
+  .theme-toggle-desktop {
+    display: none;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     flex-direction: column;
     justify-content: flex-start;
@@ -1070,6 +1150,7 @@ body.light-theme {
     gap: 1.5rem;
     min-height: auto;
   }
+
   .hero-banner {
     order: -1;
     flex: 0 0 auto;
@@ -1079,24 +1160,29 @@ body.light-theme {
     max-height: min(65vw, 320px);
     margin: 0;
   }
+
   .hero-content {
     margin: 6px;
   }
+
   .footer-inner {
     flex-direction: column;
     text-align: center;
   }
+
   .go-top {
     bottom: 1rem;
     right: 1rem;
     width: 44px;
     height: 44px;
   }
+
   .floating-hint {
     top: 5rem;
     right: 1rem;
     max-width: calc(100vw - 2rem);
   }
+
   .showcase-section {
     padding: 1rem;
   }
@@ -1104,7 +1190,7 @@ body.light-theme {
 
 /*----------test----------*/
 @media (min-width: 769px) {
-.contact-box {
-  padding-left: 2rem;
-}
+  .contact-box {
+    padding-left: 2rem;
+  }
 }
